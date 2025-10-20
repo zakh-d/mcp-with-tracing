@@ -1,12 +1,14 @@
 from typing import Annotated
 from fastapi import FastAPI, Depends
 from fastapi.responses import JSONResponse
+from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 
 import uvicorn
 import httpx
 
 
 app = FastAPI()
+HTTPXClientInstrumentor().instrument()
 
 async def get_async_client():
     async with httpx.AsyncClient(

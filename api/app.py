@@ -1,7 +1,8 @@
 from typing import Annotated
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Request
 from fastapi.responses import JSONResponse
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 
 import uvicorn
 import httpx
@@ -9,6 +10,16 @@ import httpx
 
 app = FastAPI()
 HTTPXClientInstrumentor().instrument()
+FastAPIInstrumentor().instrument_app(app)
+
+
+@app.middleware("http")
+async def log_headers_middleware(request: Request, call_next):
+    for name, value in request.headers.items():
+        print(f"Header: {name}={value}")
+    response = await call_next(request)
+    return response
+
 
 async def get_async_client():
     async with httpx.AsyncClient(

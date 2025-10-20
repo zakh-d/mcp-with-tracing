@@ -7,3 +7,13 @@ services:
     volumes:
       - ./otel/otel-collector-config.yml:/etc/otel-collector-config.yml
     command: ["--config", "/etc/otel-collector-config.yml"]
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686" # Jaeger UI
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318"
+      - "9411:9411"
+    environment:
+      - COLLECTOR_ZIPKIN_HOST_PORT=:9411

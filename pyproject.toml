@@ -1,7 +1,7 @@
 [project]
-name = "otel-tracing-example"
+name = "mcp-api-tracing"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP -> API + OTEL tracing"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
